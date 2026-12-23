@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build & render outputs
+out/
+dist/
+.remotion/
+.cache/
+
+# Preview videos are rendered in CI / locally and never committed to main
+gallery/media/*.mp4
+gallery/media/*.webm
+
+# Smoke test outputs
+tmp/
+.smoke-out/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

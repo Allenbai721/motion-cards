@@ -1,0 +1,33 @@
+{
+  "name": "motion-cards",
+  "version": "0.1.0",
+  "description": "Open-source Remotion motion card library and AI Agent Skill for short-form and long-form creator videos.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "gen:sfx": "node scripts/gen-sfx.mjs",
+    "new:card": "node scripts/new-card.mjs",
+    "build:gallery": "tsx scripts/build-gallery.mjs",
+    "test:smoke": "tsx scripts/smoke-test.mjs",
+    "render:previews": "tsx scripts/render-previews.mjs",
+    "serve:gallery": "node scripts/serve-gallery.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.290",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

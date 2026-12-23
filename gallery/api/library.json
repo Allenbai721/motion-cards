@@ -1,0 +1,603 @@
+{
+  "name": "motion-cards",
+  "version": "0.1.0",
+  "stats": {
+    "cardCount": 8,
+    "categoryCount": 5,
+    "transparentCount": 1
+  },
+  "categories": [
+    {
+      "id": "hook",
+      "label": "钩子开场",
+      "labelEn": "Hook",
+      "count": 3
+    },
+    {
+      "id": "data",
+      "label": "数据交互",
+      "labelEn": "Data & UI",
+      "count": 2
+    },
+    {
+      "id": "compare",
+      "label": "对比展示",
+      "labelEn": "Compare",
+      "count": 1
+    },
+    {
+      "id": "typography",
+      "label": "检索聚焦",
+      "labelEn": "Focus & Type",
+      "count": 1
+    },
+    {
+      "id": "transition",
+      "label": "转场节奏",
+      "labelEn": "Transition",
+      "count": 0
+    },
+    {
+      "id": "outro",
+      "label": "品牌收尾",
+      "labelEn": "Outro",
+      "count": 1
+    }
+  ],
+  "cards": [
+    {
+      "id": "reticle-outline-reveal",
+      "title": "准星咬合白热字",
+      "titleEn": "Reticle Outline Reveal",
+      "category": "hook",
+      "categoryLabel": "钩子开场",
+      "moodFamily": "midnight",
+      "moodLabel": "暗蓝电影",
+      "energy": "peak",
+      "summary": "四角 L 准星带方向性 SpeedBlur 飞入咬合，72 格双环反向刻度收拢，空心描边字 1 帧硬切白热实心。",
+      "durationSec": 3.6,
+      "durationFrames30": 108,
+      "aspects": [
+        "9x16",
+        "16x9"
+      ],
+      "posterAt": 0.78,
+      "supportsTransparent": true,
+      "surfaces": {
+        "bg": "#060A14",
+        "ink": "#FFFBEA",
+        "accent": "#FACC15",
+        "muted": "#94A3B8"
+      },
+      "useCases": [
+        "硬核概念揭晓、技术名词亮相、核心主角词定格",
+        "科普视频“今天的主角就是——XX”的高能开场拍",
+        "支持透明叠层直接压在背景视频之上"
+      ],
+      "avoidPitfalls": [
+        "主词控制在 2-5 个汉字或 1 个短英文词，字号巨大极具冲击力",
+        "1 帧硬切白热的 POP 拍点切忌改成渐变，那一下“点亮感”是本卡命门"
+      ],
+      "sfxCount": 4,
+      "sourcePath": "cards/reticle-outline-reveal/Card.tsx",
+      "recipePath": "references/shots/hook/reticle-outline-reveal.md",
+      "propDocs": [
+        {
+          "name": "word",
+          "type": "string",
+          "defaultValue": "\"核心杠杆\"",
+          "description": "中央巨幅主词（2-5 字最佳）"
+        },
+        {
+          "name": "subEn",
+          "type": "string",
+          "defaultValue": "\"HIGH LEVERAGE\"",
+          "description": "下方英文/副标索引"
+        },
+        {
+          "name": "leftLabel / leftValue",
+          "type": "string",
+          "defaultValue": "旧思路 / 低效堆时长",
+          "description": "左侧对照读数"
+        },
+        {
+          "name": "rightLabel / rightValue",
+          "type": "string",
+          "defaultValue": "新机制 / 精准破局",
+          "description": "右侧锁定读数"
+        },
+        {
+          "name": "transparent",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "透明背景叠加模式"
+        }
+      ],
+      "media": {
+        "portraitVideo": "./media/reticle-outline-reveal-9x16.mp4",
+        "landscapeVideo": "./media/reticle-outline-reveal-16x9.mp4",
+        "portraitPoster": "./media/reticle-outline-reveal-poster-9x16.png",
+        "landscapePoster": "./media/reticle-outline-reveal-poster-16x9.png"
+      }
+    },
+    {
+      "id": "fracture-glitch-poster",
+      "title": "瓦片故障爆裂海报",
+      "titleEn": "Fracture Glitch Poster",
+      "category": "hook",
+      "categoryLabel": "钩子开场",
+      "moodFamily": "ember",
+      "moodLabel": "余烬冲击",
+      "energy": "peak",
+      "summary": "5×5 3D 瓦片按曼哈顿距离延迟聚合、阻尼微摆，叠加 2 帧 bucket RGB 故障撕裂与向外炸散。",
+      "durationSec": 2.8,
+      "durationFrames30": 84,
+      "aspects": [
+        "9x16",
+        "16x9"
+      ],
+      "posterAt": 0.44,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#050810",
+        "ink": "#FFFFFF",
+        "accent": "#FF3B5C",
+        "muted": "#FDA4AF"
+      },
+      "useCases": [
+        "报错/痛点/灾难现场开场（429、宕机、踩坑、归零）",
+        "悬念钩子与危机感转折点",
+        "情绪高能冲击片头"
+      ],
+      "avoidPitfalls": [
+        "headline 保持 2-5 个字符（如 429 / 崩了 / 0%）最具海报张力",
+        "subline 建议用英文短词或 6-10 字中文，确保 RGB 分离撕裂时清晰可读"
+      ],
+      "sfxCount": 3,
+      "sourcePath": "cards/fracture-glitch-poster/Card.tsx",
+      "recipePath": "references/shots/hook/fracture-glitch-poster.md",
+      "propDocs": [
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "defaultValue": "\"HTTP 429 · RATE LIMITED\"",
+          "description": "顶部警示索引"
+        },
+        {
+          "name": "headline",
+          "type": "string",
+          "defaultValue": "\"429\"",
+          "description": "中央巨型符号或短词"
+        },
+        {
+          "name": "subline",
+          "type": "string",
+          "defaultValue": "\"TOO MANY REQUESTS\"",
+          "description": "故障乱码副行"
+        },
+        {
+          "name": "shatter",
+          "type": "boolean",
+          "defaultValue": "true",
+          "description": "结尾是否向外炸散"
+        }
+      ],
+      "media": {
+        "portraitVideo": "./media/fracture-glitch-poster-9x16.mp4",
+        "landscapeVideo": "./media/fracture-glitch-poster-16x9.mp4",
+        "portraitPoster": "./media/fracture-glitch-poster-poster-9x16.png",
+        "landscapePoster": "./media/fracture-glitch-poster-poster-16x9.png"
+      }
+    },
+    {
+      "id": "crash-zoom-ui-focus",
+      "title": "急推界面聚光",
+      "titleEn": "Crash Zoom UI Focus",
+      "category": "hook",
+      "categoryLabel": "钩子开场",
+      "moodFamily": "porcelain",
+      "moodLabel": "瓷白交互",
+      "energy": "peak",
+      "summary": "3D 倾角白底桌面 → log 空间 6 帧急推 + 自适应快门多采样残影 + 聚光左移让出右侧巨幅大数字。",
+      "durationSec": 4.5,
+      "durationFrames30": 135,
+      "aspects": [
+        "16x9"
+      ],
+      "posterAt": 0.72,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#F7F9FC",
+        "ink": "#0D1324",
+        "accent": "#2F5BFF",
+        "muted": "#4C566E"
+      },
+      "useCases": [
+        "SaaS/AI 产品/知识库开场前 3 秒强钩子",
+        "从全景界面瞬间按到某一个对比结果卡上",
+        "左侧演因果、右侧砸核心数字的经典双栏节奏"
+      ],
+      "avoidPitfalls": [
+        "强依赖 16:9 宽屏桌面与右侧留白大数字，已限定 aspects: [\"16x9\"]",
+        "6f 急推段的 log 空间插值与阻尼回弹公式切忌改成普通线性放大"
+      ],
+      "sfxCount": 3,
+      "sourcePath": "cards/crash-zoom-ui-focus/Card.tsx",
+      "recipePath": "references/shots/hook/crash-zoom-ui-focus.md",
+      "propDocs": [
+        {
+          "name": "appName / windowTitle",
+          "type": "string",
+          "defaultValue": "工作台标题",
+          "description": "模拟桌面顶栏信息"
+        },
+        {
+          "name": "metric / unit",
+          "type": "string",
+          "defaultValue": "\"31\" / \"Cards\"",
+          "description": "右侧巨幅核心数字与单位"
+        },
+        {
+          "name": "title / subtitle",
+          "type": "string",
+          "defaultValue": "标题与副标",
+          "description": "右侧收束文案"
+        },
+        {
+          "name": "cardTitleBefore / After",
+          "type": "string",
+          "defaultValue": "对比标题",
+          "description": "主角卡前后状态切换文案"
+        }
+      ],
+      "media": {
+        "portraitVideo": null,
+        "landscapeVideo": "./media/crash-zoom-ui-focus-16x9.mp4",
+        "portraitPoster": null,
+        "landscapePoster": "./media/crash-zoom-ui-focus-poster-16x9.png"
+      }
+    },
+    {
+      "id": "cursor-bento-flyover",
+      "title": "四站光标巡览看板",
+      "titleEn": "Cursor Bento Flyover",
+      "category": "data",
+      "categoryLabel": "数据交互",
+      "moodFamily": "porcelain",
+      "moodLabel": "瓷白交互",
+      "energy": "high",
+      "summary": "2400×1500 大画布四站抛物线运镜 + 速度模糊，弧线光标依次点击触发切换/折线浮窗/开关进度/清单打勾 4 种真微交互。",
+      "durationSec": 8,
+      "durationFrames30": 240,
+      "aspects": [
+        "16x9"
+      ],
+      "posterAt": 0.44,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#EEF2F8",
+        "ink": "#0D1324",
+        "accent": "#2F5BFF",
+        "muted": "#4C566E"
+      },
+      "useCases": [
+        "产品/系统四大核心模块一镜巡览导游",
+        "知识库 4 层目录、SaaS 仪表盘全景拆解",
+        "替代枯燥的“四段录屏硬切”"
+      ],
+      "avoidPitfalls": [
+        "强依赖 2400×1500 宽屏世界坐标，已限定 aspects: [\"16x9\"]",
+        "SVG 面积渐变 ID 已用 useId() 隔离，避免多卡拼接冲突"
+      ],
+      "sfxCount": 5,
+      "sourcePath": "cards/cursor-bento-flyover/Card.tsx",
+      "recipePath": "references/shots/data/cursor-bento-flyover.md",
+      "propDocs": [
+        {
+          "name": "boardMark / boardTitle",
+          "type": "string",
+          "defaultValue": "MC / 标题",
+          "description": "大画布顶栏品牌标识"
+        },
+        {
+          "name": "tabLabels",
+          "type": "string[4]",
+          "defaultValue": "4 个标签",
+          "description": "右上角联动高亮导航"
+        },
+        {
+          "name": "m1..m4 Title / Meta",
+          "type": "string",
+          "defaultValue": "4 模块文案",
+          "description": "四站交互模块标题与副标"
+        }
+      ],
+      "media": {
+        "portraitVideo": null,
+        "landscapeVideo": "./media/cursor-bento-flyover-16x9.mp4",
+        "portraitPoster": null,
+        "landscapePoster": "./media/cursor-bento-flyover-poster-16x9.png"
+      }
+    },
+    {
+      "id": "type-filter-spotlight",
+      "title": "打字检索聚光滑位",
+      "titleEn": "Type Filter Spotlight",
+      "category": "typography",
+      "categoryLabel": "检索聚焦",
+      "moodFamily": "porcelain",
+      "moodLabel": "瓷白交互",
+      "energy": "high",
+      "summary": "三段变焦相机贴近搜索框打字 → 拉开全景过滤（非目标虚焦下沉）→ 目标卡带纵向 SpeedBlur 滑至首位 + 点击双圈涟漪展开详情。",
+      "durationSec": 6.5,
+      "durationFrames30": 195,
+      "aspects": [
+        "16x9"
+      ],
+      "posterAt": 0.78,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#EEF2F8",
+        "ink": "#0D1324",
+        "accent": "#2F5BFF",
+        "muted": "#4C566E"
+      },
+      "useCases": [
+        "从众多工具/技能/案例中秒速定位目标主角",
+        "搜索、筛选、AI 调度路由机制的可视化讲解",
+        "产品目录或插件市场亮点演示"
+      ],
+      "avoidPitfalls": [
+        "强依赖 4×3 宽屏卡片矩阵与三段变焦运镜，已限定 aspects: [\"16x9\"]",
+        "items 长度固定 12 项保证 4×3 构图饱满，query 与目标卡 name 尽量保持一致"
+      ],
+      "sfxCount": 5,
+      "sourcePath": "cards/type-filter-spotlight/Card.tsx",
+      "recipePath": "references/shots/typography/type-filter-spotlight.md",
+      "propDocs": [
+        {
+          "name": "title / badge",
+          "type": "string",
+          "defaultValue": "顶标题与数量角标",
+          "description": "左上/右上标题信息"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "defaultValue": "\"motion-cards\"",
+          "description": "模拟键盘敲入的检索词"
+        },
+        {
+          "name": "targetIndex",
+          "type": "number",
+          "defaultValue": "4",
+          "description": "最终滑到首位的目标卡索引 (0-11)"
+        },
+        {
+          "name": "items",
+          "type": "Array<{cat,name,desc}>",
+          "defaultValue": "12 张卡",
+          "description": "4×3 矩阵卡片数据"
+        },
+        {
+          "name": "detailTag / Title / Desc",
+          "type": "string",
+          "defaultValue": "展开详情",
+          "description": "点击目标卡后右侧展开内容"
+        }
+      ],
+      "media": {
+        "portraitVideo": null,
+        "landscapeVideo": "./media/type-filter-spotlight-16x9.mp4",
+        "portraitPoster": null,
+        "landscapePoster": "./media/type-filter-spotlight-poster-16x9.png"
+      }
+    },
+    {
+      "id": "slider-before-after-scrub",
+      "title": "双速对比拉杆",
+      "titleEn": "Slider Before After Scrub",
+      "category": "compare",
+      "categoryLabel": "对比展示",
+      "moodFamily": "midnight",
+      "moodLabel": "暗蓝电影",
+      "energy": "high",
+      "summary": "实心双景 clipPath 分割拉杆：先蓄力回拉、再快甩 93%、停顿后慢扫回 58% 定格对照，把手自带方向性 SpeedBlur。",
+      "durationSec": 4.6,
+      "durationFrames30": 138,
+      "aspects": [
+        "9x16",
+        "16x9"
+      ],
+      "posterAt": 0.72,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#06211B",
+        "ink": "#F0FDF4",
+        "accent": "#22C55E",
+        "muted": "#86EFAC"
+      },
+      "useCases": [
+        "“旧方案 vs 新方案”前后硬核对比",
+        "优化前后成功率、速度、成本数据一镜揭晓",
+        "AI 工具提效前后直观反差展示"
+      ],
+      "avoidPitfalls": [
+        "两侧必须保持实心不透明背景，避免 clipPath 扫过时穿底透出文字",
+        "“快甩慢扫”双速反差是灵魂：快甩宣告变化，慢扫让观众看清差距"
+      ],
+      "sfxCount": 3,
+      "sourcePath": "cards/slider-before-after-scrub/Card.tsx",
+      "recipePath": "references/shots/compare/slider-before-after-scrub.md",
+      "propDocs": [
+        {
+          "name": "beforeTag / beforeTitle / beforeRate",
+          "type": "string",
+          "defaultValue": "旧方案指标",
+          "description": "右侧旧版警示面板"
+        },
+        {
+          "name": "afterTag / afterTitle / afterSub / afterRate",
+          "type": "string / number",
+          "defaultValue": "新方案指标",
+          "description": "左侧新版高亮面板"
+        },
+        {
+          "name": "danger / accent",
+          "type": "string",
+          "defaultValue": "#FF3B5C / #22C55E",
+          "description": "红绿反差强调色"
+        }
+      ],
+      "media": {
+        "portraitVideo": "./media/slider-before-after-scrub-9x16.mp4",
+        "landscapeVideo": "./media/slider-before-after-scrub-16x9.mp4",
+        "portraitPoster": "./media/slider-before-after-scrub-poster-9x16.png",
+        "landscapePoster": "./media/slider-before-after-scrub-poster-16x9.png"
+      }
+    },
+    {
+      "id": "terminal-3d-flythrough",
+      "title": "3D 三窗终端飞行",
+      "titleEn": "Terminal 3D Flythrough",
+      "category": "data",
+      "categoryLabel": "数据交互",
+      "moodFamily": "midnight",
+      "moodLabel": "暗蓝电影",
+      "energy": "high",
+      "summary": "3D 空间三步工作流窗口弧线飞行 + 逐线投影透视网格地面 + 听写胶囊 + 分段进度条与 READY 交付。",
+      "durationSec": 6.4,
+      "durationFrames30": 192,
+      "aspects": [
+        "16x9"
+      ],
+      "posterAt": 0.56,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#050810",
+        "ink": "#F8FAFC",
+        "accent": "#FACC15",
+        "muted": "#94A3B8"
+      },
+      "useCases": [
+        "演示“输入 → 处理 → 交付”三步自动化工作流",
+        "AI Agent、CLI 工具、自动化脚本能力展示",
+        "技术教学视频的成果落地段落"
+      ],
+      "avoidPitfalls": [
+        "强依赖 16:9 宽屏透视深度，已限定 aspects: [\"16x9\"]",
+        "promptText 控制在 12-16 字内，保证飞离前听写打字完整收尾"
+      ],
+      "sfxCount": 4,
+      "sourcePath": "cards/terminal-3d-flythrough/Card.tsx",
+      "recipePath": "references/shots/data/terminal-3d-flythrough.md",
+      "propDocs": [
+        {
+          "name": "step1Label / step2Label / step3Label",
+          "type": "string",
+          "defaultValue": "三步标签",
+          "description": "三个 3D 窗口顶栏名称"
+        },
+        {
+          "name": "promptText",
+          "type": "string",
+          "defaultValue": "\"用纯代码画透核心原理\"",
+          "description": "窗口 1 听写打字内容"
+        },
+        {
+          "name": "command / logLine1 / logLine2",
+          "type": "string",
+          "defaultValue": "渲染命令与日志",
+          "description": "窗口 2 处理进度内容"
+        },
+        {
+          "name": "outputCmd / outputBadge / outputFile",
+          "type": "string",
+          "defaultValue": "交付状态",
+          "description": "窗口 3 最终交付标识"
+        }
+      ],
+      "media": {
+        "portraitVideo": null,
+        "landscapeVideo": "./media/terminal-3d-flythrough-16x9.mp4",
+        "portraitPoster": null,
+        "landscapePoster": "./media/terminal-3d-flythrough-poster-16x9.png"
+      }
+    },
+    {
+      "id": "grain-dissolve-outro",
+      "title": "砂粒凝聚品牌落版",
+      "titleEn": "Grain Dissolve Outro",
+      "category": "outro",
+      "categoryLabel": "品牌收尾",
+      "moodFamily": "midnight",
+      "moodLabel": "暗蓝电影",
+      "energy": "high",
+      "summary": "四方代表卡飞入合影 + 150 颗确定性砂粒 feDisplacementMap 沸腾凝聚成品牌名 + 几何印章翻扁过冲绽放。",
+      "durationSec": 4.8,
+      "durationFrames30": 144,
+      "aspects": [
+        "9x16",
+        "16x9"
+      ],
+      "posterAt": 0.8,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#050810",
+        "ink": "#FFFFFF",
+        "accent": "#FACC15",
+        "muted": "#CBD5E1"
+      },
+      "useCases": [
+        "科普/干货/技术视频结尾“发布会全家福”收束",
+        "开源项目或个人频道统一品牌落版",
+        "用 4 张角标卡快速回顾本集 4 个关键词"
+      ],
+      "avoidPitfalls": [
+        "SVG filter/linearGradient ID 必须用 useId() 隔离（已内置）",
+        "cornerTags 建议用 2-5 个短词或数字，避免角卡文字拥挤"
+      ],
+      "sfxCount": 4,
+      "sourcePath": "cards/grain-dissolve-outro/Card.tsx",
+      "recipePath": "references/shots/outro/grain-dissolve-outro.md",
+      "propDocs": [
+        {
+          "name": "leadText",
+          "type": "string",
+          "defaultValue": "\"{ MotionCards · Pure Code }\"",
+          "description": "砂化前前置文字"
+        },
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "\"motion-cards\"",
+          "description": "凝聚成形的品牌主名"
+        },
+        {
+          "name": "sealMark",
+          "type": "string",
+          "defaultValue": "\"MC\"",
+          "description": "翻扁绽放印章缩写"
+        },
+        {
+          "name": "cornerTags",
+          "type": "Array<{label,color}>",
+          "defaultValue": "4 张角卡",
+          "description": "四方飞入回顾卡"
+        },
+        {
+          "name": "ctaTitle / ctaSub",
+          "type": "string",
+          "defaultValue": "片尾口号与副标",
+          "description": "下方引导区"
+        }
+      ],
+      "media": {
+        "portraitVideo": "./media/grain-dissolve-outro-9x16.mp4",
+        "landscapeVideo": "./media/grain-dissolve-outro-16x9.mp4",
+        "portraitPoster": "./media/grain-dissolve-outro-poster-9x16.png",
+        "landscapePoster": "./media/grain-dissolve-outro-poster-16x9.png"
+      }
+    }
+  ]
+}

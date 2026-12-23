@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>motion-cards · 动效镜头样本册</title>
+    <meta
+      name="description"
+      content="开源通用新媒体 Remotion 动效组件库与 AI Agent Skill，原生支持 9:16 竖屏与 16:9 横屏双画幅。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="motion-cards 首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">motion-cards</span>
+          <span class="brand-ver">v0.1</span>
+        </a>
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="aspect-switch"
+            id="topAspectToggle"
+            aria-label="切换预览画幅"
+          >
+            <span data-aspect-opt="portrait">9:16</span>
+            <span data-aspect-opt="landscape" class="is-active">16:9</span>
+          </button>
+          <a
+            class="repo-link"
+            href="https://github.com/Allenbai721/motion-cards"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="page">
+      <!-- Asymmetric Swiss Specimen Hero + Live Monitor -->
+      <section class="hero" aria-label="项目概览与检片监视器">
+        <div class="hero-copy">
+          <div class="eyebrow">REMOTION SKILL · 开源镜头库</div>
+          <h1 class="hero-title">动效镜头样本册</h1>
+          <p class="hero-sub">
+            横竖双画幅原生适配，单卡源码直出，给新媒体视频的即取即用镜库。
+          </p>
+
+          <div class="install-strip">
+            <code id="installCmd">npx skills add Allenbai721/motion-cards</code>
+            <button
+              type="button"
+              id="copyInstallBtn"
+              class="btn-solid"
+              aria-live="polite"
+            >
+              复制命令
+            </button>
+          </div>
+
+          <dl class="hero-metrics" id="heroMetrics">
+            <div>
+              <dt>镜头卡</dt>
+              <dd id="metricCards">—</dd>
+            </div>
+            <div>
+              <dt>叙事分类</dt>
+              <dd id="metricCats">—</dd>
+            </div>
+            <div>
+              <dt>透明叠层</dt>
+              <dd id="metricAlpha">—</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="monitor-panel" aria-label="实时检片监视器">
+          <div class="monitor-bar">
+            <span class="monitor-dot" aria-hidden="true"></span>
+            <span id="monitorLabel" class="mono">PREVIEW · —</span>
+            <button
+              type="button"
+              id="monitorMuteBtn"
+              class="monitor-mini-btn"
+              aria-pressed="true"
+            >
+              静音
+            </button>
+          </div>
+          <div class="monitor-stage">
+            <div class="preview-frame is-landscape" id="monitorFrame">
+              <video
+                id="monitorVideo"
+                playsinline
+                loop
+                muted
+                preload="metadata"
+              ></video>
+              <div class="safe-overlay" aria-hidden="true">
+                <div class="safe-zone safe-top"><span>顶栏遮挡 180px</span></div>
+                <div class="safe-zone safe-right"><span>互动栏</span></div>
+                <div class="safe-zone safe-bottom"><span>字幕 / 文案遮挡 340px</span></div>
+                <div class="safe-window"><span>黄金视觉窗</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="monitor-foot">
+            <span id="monitorMeta" class="mono">—</span>
+            <button type="button" id="monitorInspectBtn" class="text-link">
+              查看配方 ↗
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Filter & Inspection Control Bar -->
+      <section class="controls" aria-label="筛选与视图控制">
+        <div class="cat-tabs" id="categoryTabs" role="tablist" aria-label="叙事分类筛选"></div>
+
+        <div class="control-tools">
+          <label class="search-box">
+            <span class="sr-only">搜索镜头卡</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="搜卡名 / 场景…"
+              autocomplete="off"
+            />
+          </label>
+
+          <button
+            type="button"
+            class="toggle-btn"
+            id="safeZoneToggle"
+            aria-pressed="false"
+            title="在 9:16 竖屏预览上叠加抖音/小红书安全区红框"
+          >
+            <span class="toggle-indicator" aria-hidden="true"></span>
+            安全区透视
+          </button>
+
+          <button
+            type="button"
+            class="toggle-btn"
+            id="alphaFilterToggle"
+            aria-pressed="false"
+          >
+            <span class="toggle-indicator" aria-hidden="true"></span>
+            仅看透明叠层
+          </button>
+        </div>
+      </section>
+
+      <!-- Cards Specimen Grid -->
+      <section class="catalog" aria-label="镜头卡列表">
+        <div class="card-grid is-landscape" id="cardGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <p>没有匹配的镜头卡。</p>
+          <button type="button" id="resetFilterBtn" class="btn-outline">重置筛选</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>motion-cards · MIT License</span>
+        <span class="mono">Built for Remotion creators · 9:16 &amp; 16:9</span>
+      </div>
+    </footer>
+
+    <!-- Recipe Inspector Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside
+      class="drawer"
+      id="detailDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+      hidden
+    >
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-kicker mono" id="drawerKicker">—</div>
+          <h2 id="drawerTitle" class="drawer-title">—</h2>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          id="closeDrawerBtn"
+          aria-label="关闭配方抽屉"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-preview-wrap">
+          <div class="preview-frame is-portrait" id="drawerPreviewFrame">
+            <video id="drawerVideo" playsinline loop muted controls></video>
+            <div class="safe-overlay" aria-hidden="true">
+              <div class="safe-zone safe-top"><span>顶栏遮挡 180px</span></div>
+              <div class="safe-zone safe-right"><span>互动栏</span></div>
+              <div class="safe-zone safe-bottom"><span>字幕 / 文案遮挡 340px</span></div>
+              <div class="safe-window"><span>黄金视觉窗</span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="drawer-summary" id="drawerSummary"></p>
+
+        <div class="swatch-row" id="drawerSwatches"></div>
+
+        <dl class="spec-grid" id="drawerSpecs"></dl>
+
+        <div class="drawer-section">
+          <h3>适用场景</h3>
+          <ul id="drawerUseCases"></ul>
+        </div>
+
+        <div class="drawer-section">
+          <h3>避坑命门</h3>
+          <ul id="drawerPitfalls"></ul>
+        </div>
+
+        <div class="drawer-section">
+          <h3>可调 Props</h3>
+          <div class="props-table-wrap">
+            <table class="props-table">
+              <thead>
+                <tr>
+                  <th>参数</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody id="drawerProps"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="prompt-head">
+            <h3>复制给 AI 调用</h3>
+            <button type="button" id="copyPromptBtn" class="btn-solid">
+              复制提示词
+            </button>
+          </div>
+          <pre class="prompt-box" id="drawerPrompt"></pre>
+        </div>
+      </div>
+    </aside>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
