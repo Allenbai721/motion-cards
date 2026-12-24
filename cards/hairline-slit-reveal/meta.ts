@@ -22,11 +22,12 @@ export const hairlineSlitRevealMeta: CardMeta<typeof hairlineSlitRevealSchema> =
   titleEn: 'Hairline Slit Reveal',
   category: 'transition',
   moodFamily: 'paper',
-  energy: 'medium',
-  summary: '1px 精密墨线自中心高速拉出，旧暗底微压暗退让，对称 clip-path 光缝裂开暖纸章节视窗并平滑撑满交接。',
+  energy: 'high',
+  summary:
+    '旧暗场文字蓄力崩散→光缝拖影高速拉出迸发微光→对称裂开暖纸视窗，标题逐字过冲蹦出+朱红标尺鞭甩扫出+呼吸漂浮交接。',
   durationSec: 2.8,
   aspects: ['9x16', '16x9'],
-  posterAt: 0.52,
+  posterAt: 0.60,
   supportsTransparent: false,
   surfaces: {
     bg: '#F0EBE1',
@@ -35,18 +36,19 @@ export const hairlineSlitRevealMeta: CardMeta<typeof hairlineSlitRevealSchema> =
     muted: '#5E554B',
   },
   useCases: [
-    '从暗色科技片段平滑切入暖纸观点章节',
+    '从暗色科技片段高张力切入暖纸观点章节',
     '多章节深度科普/测评视频的“01 / 02 / 03”高级幕封',
-    '替代廉价硬切与花哨闪白，制造杂志翻页式呼吸感',
+    '替代廉价硬切与花哨闪白，兼具书页精密感与文字弹性',
   ],
   avoidPitfalls: [
     '标题控制在 2–8 个汉字最显高级，过长会削弱衬线留白张力',
     '光缝倾角建议保持 0° 或 ±4° 以内，倾角过大会破坏社论秩序感',
   ],
   sfxCues: [
-    {file: 'whoosh.wav', at: 0.05, volume: 0.45, note: '1px 细线自中心拉出'},
-    {file: 'shutter.wav', at: 0.28, volume: 0.58, note: '光缝对称裂开揭示章节'},
-    {file: 'tick.wav', at: 0.62, volume: 0.42, note: '章节标题锁位余韵'},
+    {file: 'whoosh.wav', at: 0.04, volume: 0.55, note: '1px 精密光缝带残影拉出'},
+    {file: 'shutter.wav', at: 0.25, volume: 0.68, note: '光缝劈开微震与火花迸发'},
+    {file: 'pop.wav', at: 0.40, volume: 0.52, note: '衬线标题逐字过冲蹦出'},
+    {file: 'tick.wav', at: 0.66, volume: 0.44, note: '朱红标尺鞭甩落位'},
   ],
   schema: hairlineSlitRevealSchema,
   defaultProps: {
@@ -74,9 +76,9 @@ export const hairlineSlitRevealMeta: CardMeta<typeof hairlineSlitRevealSchema> =
     muted: true,
   },
   propDocs: [
-    {name: 'prevLabel', type: 'string', defaultValue: '"01 / PROBLEM"', description: '旧暗场顶角章节索引'},
+    {name: 'prevLabel', type: 'string', defaultValue: '"01 / PROBLEM"', description: '旧暗场顶角章节索引（亦会拆字崩散）'},
     {name: 'chapterLabel', type: 'string', defaultValue: '"02 / ARCHITECTURE"', description: '新暖纸章节等宽眉标'},
-    {name: 'title', type: 'string', defaultValue: '"单源驱动架构"', description: '中央高对比衬线大标题'},
+    {name: 'title', type: 'string', defaultValue: '"单源驱动架构"', description: '中央逐字过冲蹦出的衬线大标题'},
     {name: 'subtitle', type: 'string', defaultValue: '"一套确定性源码..."', description: '章节副标说明'},
     {name: 'slitColor / accentColor', type: 'string', defaultValue: '#17130F / #E5432D', description: '光缝墨色与强调朱红'},
     {name: 'slitAngleDeg', type: 'number', defaultValue: '0', description: '光缝倾角（建议 0 或 ±4）'},
