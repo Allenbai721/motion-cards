@@ -2,8 +2,8 @@
   "name": "motion-cards",
   "version": "0.1.0",
   "stats": {
-    "cardCount": 8,
-    "categoryCount": 5,
+    "cardCount": 10,
+    "categoryCount": 6,
     "transparentCount": 1
   },
   "categories": [
@@ -35,7 +35,7 @@
       "id": "transition",
       "label": "转场节奏",
       "labelEn": "Transition",
-      "count": 0
+      "count": 2
     },
     {
       "id": "outro",
@@ -522,6 +522,180 @@
         "landscapeVideo": "./media/terminal-3d-flythrough-16x9.mp4",
         "portraitPoster": null,
         "landscapePoster": "./media/terminal-3d-flythrough-poster-16x9.png"
+      }
+    },
+    {
+      "id": "hairline-slit-reveal",
+      "title": "光缝启幕章节转场",
+      "titleEn": "Hairline Slit Reveal",
+      "category": "transition",
+      "categoryLabel": "转场节奏",
+      "moodFamily": "paper",
+      "moodLabel": "暖纸杂志",
+      "energy": "medium",
+      "summary": "1px 精密墨线自中心高速拉出，旧暗底微压暗退让，对称 clip-path 光缝裂开暖纸章节视窗并平滑撑满交接。",
+      "durationSec": 2.8,
+      "durationFrames30": 84,
+      "aspects": [
+        "9x16",
+        "16x9"
+      ],
+      "posterAt": 0.52,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#F0EBE1",
+        "ink": "#17130F",
+        "accent": "#E5432D",
+        "muted": "#5E554B"
+      },
+      "useCases": [
+        "从暗色科技片段平滑切入暖纸观点章节",
+        "多章节深度科普/测评视频的“01 / 02 / 03”高级幕封",
+        "替代廉价硬切与花哨闪白，制造杂志翻页式呼吸感"
+      ],
+      "avoidPitfalls": [
+        "标题控制在 2–8 个汉字最显高级，过长会削弱衬线留白张力",
+        "光缝倾角建议保持 0° 或 ±4° 以内，倾角过大会破坏社论秩序感"
+      ],
+      "sfxCount": 3,
+      "sourcePath": "cards/hairline-slit-reveal/Card.tsx",
+      "recipePath": "references/shots/transition/hairline-slit-reveal.md",
+      "propDocs": [
+        {
+          "name": "prevLabel",
+          "type": "string",
+          "defaultValue": "\"01 / PROBLEM\"",
+          "description": "旧暗场顶角章节索引"
+        },
+        {
+          "name": "chapterLabel",
+          "type": "string",
+          "defaultValue": "\"02 / ARCHITECTURE\"",
+          "description": "新暖纸章节等宽眉标"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "defaultValue": "\"单源驱动架构\"",
+          "description": "中央高对比衬线大标题"
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "defaultValue": "\"一套确定性源码...\"",
+          "description": "章节副标说明"
+        },
+        {
+          "name": "slitColor / accentColor",
+          "type": "string",
+          "defaultValue": "#17130F / #E5432D",
+          "description": "光缝墨色与强调朱红"
+        },
+        {
+          "name": "slitAngleDeg",
+          "type": "number",
+          "defaultValue": "0",
+          "description": "光缝倾角（建议 0 或 ±4）"
+        },
+        {
+          "name": "paperGrainOpacity",
+          "type": "number",
+          "defaultValue": "0.06",
+          "description": "动态暖纸颗粒强度"
+        }
+      ],
+      "media": {
+        "portraitVideo": "./media/hairline-slit-reveal-9x16.mp4",
+        "landscapeVideo": "./media/hairline-slit-reveal-16x9.mp4",
+        "portraitPoster": "./media/hairline-slit-reveal-poster-9x16.png",
+        "landscapePoster": "./media/hairline-slit-reveal-poster-16x9.png"
+      }
+    },
+    {
+      "id": "fibrous-paper-tear",
+      "title": "纤维撕纸双瓣转场",
+      "titleEn": "Fibrous Paper Tear",
+      "category": "transition",
+      "categoryLabel": "转场节奏",
+      "moodFamily": "paper",
+      "moodLabel": "暖纸杂志",
+      "energy": "high",
+      "summary": "确定性锯齿裂纹纵贯暖纸档案页，双瓣带米白纤维毛边与 2 帧抽帧定格感反向掀开甩出，揭示底层暗夜新章节。",
+      "durationSec": 2.6,
+      "durationFrames30": 78,
+      "aspects": [
+        "9x16",
+        "16x9"
+      ],
+      "posterAt": 0.52,
+      "supportsTransparent": false,
+      "surfaces": {
+        "bg": "#F2EDE2",
+        "ink": "#17130F",
+        "accent": "#E5432D",
+        "muted": "#5E554B"
+      },
+      "useCases": [
+        "“撕掉旧认知/痛点，揭开真相/新方案”强情绪反转节点",
+        "从暖纸社论/档案画面猛烈切入暗蓝电影主镜头",
+        "知识科普与纪录片风格章节转场，自带物理触感"
+      ],
+      "avoidPitfalls": [
+        "撕口种子 `tearSeed` 必须固定，避免多帧重算导致边缘乱跳",
+        "不要在撕口阴影上套 blur 滤镜，已用纯 SVG 渐变带实现零开销长软影"
+      ],
+      "sfxCount": 3,
+      "sourcePath": "cards/fibrous-paper-tear/Card.tsx",
+      "recipePath": "references/shots/transition/fibrous-paper-tear.md",
+      "propDocs": [
+        {
+          "name": "frontTag / frontTitle / frontSub",
+          "type": "string",
+          "defaultValue": "旧工作流痛点",
+          "description": "撕开前的暖纸档案封面文案"
+        },
+        {
+          "name": "revealTag / revealTitle / revealSub",
+          "type": "string",
+          "defaultValue": "纯代码动效库",
+          "description": "撕开后露出的底层新章节文案"
+        },
+        {
+          "name": "tearSeed",
+          "type": "number",
+          "defaultValue": "42",
+          "description": "固定随机种子生成确定性锯齿撕口"
+        },
+        {
+          "name": "tearOffsetX",
+          "type": "number",
+          "defaultValue": "0",
+          "description": "撕口水平偏移比例（-0.15~0.15）"
+        },
+        {
+          "name": "edgeFiberWidth",
+          "type": "number",
+          "defaultValue": "12",
+          "description": "撕口内缘米白纤维毛边宽度"
+        },
+        {
+          "name": "flyOutRotationDeg",
+          "type": "number",
+          "defaultValue": "7",
+          "description": "左右纸瓣甩出反向旋转角度"
+        },
+        {
+          "name": "paperBaseColor",
+          "type": "string",
+          "defaultValue": "\"#F2EDE2\"",
+          "description": "档案暖纸底色"
+        }
+      ],
+      "media": {
+        "portraitVideo": "./media/fibrous-paper-tear-9x16.mp4",
+        "landscapeVideo": "./media/fibrous-paper-tear-16x9.mp4",
+        "portraitPoster": "./media/fibrous-paper-tear-poster-9x16.png",
+        "landscapePoster": "./media/fibrous-paper-tear-poster-16x9.png"
       }
     },
     {
