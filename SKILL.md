@@ -24,6 +24,7 @@ description: Open-source Remotion motion card library and creator workflow with 
 
 ## 硬性质量红线
 
+- **动效饱满度（先读强化协议）**：新建或升级任何镜头卡时，必须先完整读取 `references/motion-boost.md` 并逐条自检（每拍 ≥ 3 层并发运动、静止帧占比 ≤ 8%、逐字/逐词错峰崩飞与过冲弹出、预备动作与跟随重叠、视差景深与相机微运动、碎片粒子与音效锚点对齐），严禁做出“淡入→平移→死定格”的 PPT 式镜头。
 - **确定性渲染**：禁止 `Math.random()` 与 `Date.now()`，随机统一使用 `assets/lib/motion.ts` 的 `mulberry32`。
 - **帧率与时长无关**：禁止写死 `fps: 30` 或绝对帧阈值；统一使用 `stagePhases()` 与 `subProgress()` 按 `[0, 1]` 归一化进度驱动。
 - **双画幅安全区**：所有视觉主体必须置于 `useStage()` 返回的 `safeInset` 内（9:16 竖屏自动避开顶 180px / 底 340px / 右 160px 平台遮挡）。

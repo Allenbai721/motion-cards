@@ -1,0 +1,97 @@
+import {z} from 'zod';
+import type {CardMeta} from '../../assets/lib/types';
+
+export const fibrousPaperTearSchema = z.object({
+  frontTag: z.string(),
+  frontTitle: z.string(),
+  frontSub: z.string(),
+  revealTag: z.string(),
+  revealTitle: z.string(),
+  revealSub: z.string(),
+  tearSeed: z.number().default(42),
+  tearOffsetX: z.number().default(0),
+  edgeFiberWidth: z.number().default(12),
+  flyOutRotationDeg: z.number().default(15),
+  paperBaseColor: z.string().default('#F2EDE2'),
+  accentColor: z.string().default('#E5432D'),
+  muted: z.boolean().default(false),
+});
+
+export type FibrousPaperTearProps = z.infer<typeof fibrousPaperTearSchema>;
+
+export const fibrousPaperTearMeta: CardMeta<typeof fibrousPaperTearSchema> = {
+  id: 'fibrous-paper-tear',
+  title: '纤维撕纸双瓣转场',
+  titleEn: 'Fibrous Paper Tear',
+  category: 'transition',
+  moodFamily: 'paper',
+  energy: 'high',
+  summary:
+    '缝隙亮线自中心划开→旧标题顺气流带速度拖尾丝滑飞散→立体纸瓣挂真实运动模糊加速甩离+指数阻尼纸屑→暗夜新章节微弹落定锁死。',
+  durationSec: 2.8,
+  aspects: ['9x16', '16x9'],
+  posterAt: 0.68,
+  supportsTransparent: false,
+  surfaces: {
+    bg: '#F2EDE2',
+    ink: '#17130F',
+    accent: '#E5432D',
+    muted: '#5E554B',
+  },
+  useCases: [
+    '“撕掉旧认知/痛点，揭开真相/新方案”高能情绪反转节点',
+    '从暖纸社论/档案画面爆裂切入暗蓝电影主镜头',
+    '知识科普与纪录片风格章节转场，自带物理触感与文字动力学',
+  ],
+  avoidPitfalls: [
+    '撕口种子 `tearSeed` 必须固定，避免多帧重算导致边缘乱跳',
+    '纸瓣模糊必须由真实中心差分速度驱动 `<SpeedBlur>`，静止时零模糊',
+    '双瓣 3D 旋转外框必须保持 `inset: -pad` 出血边距，避免旋转时露黑角',
+  ],
+  sfxCues: [
+    {file: 'tick.wav', at: 0.14, volume: 0.45, note: '纸面亮裂纹自中心划开'},
+    {file: 'whoosh.wav', at: 0.20, volume: 0.62, note: '旧页标题顺气流丝滑飞散'},
+    {file: 'shutter.wav', at: 0.33, volume: 0.78, note: '双瓣立体撕裂加速甩离'},
+    {file: 'stamp.wav', at: 0.48, volume: 0.58, note: '新章节主词丝滑弹入落位'},
+  ],
+  schema: fibrousPaperTearSchema,
+  defaultProps: {
+    frontTag: 'ARCHIVE · 01',
+    frontTitle: '旧工作流痛点',
+    frontSub: '每次做视频都要重调一遍关键帧',
+    revealTag: 'NEXT CHAPTER',
+    revealTitle: '纯代码动效库',
+    revealSub: '单源组件驱动 · 双画幅一键直出',
+    tearSeed: 42,
+    tearOffsetX: 0,
+    edgeFiberWidth: 12,
+    flyOutRotationDeg: 15,
+    paperBaseColor: '#F2EDE2',
+    accentColor: '#E5432D',
+    muted: false,
+  },
+  stressProps: {
+    frontTag: 'ARCHIVE · STRESS TEST',
+    frontTitle: '手工剪辑时间轴重复劳动',
+    frontSub: '横竖双画幅反复排版导出极易错位漏字',
+    revealTag: 'BREAKING THROUGH',
+    revealTitle: '确定性电影感镜头库',
+    revealSub: '所有 SVG 撕口、碎屑与字词弹射均按种子逐帧稳定输出',
+    tearSeed: 108,
+    tearOffsetX: 0.04,
+    edgeFiberWidth: 12,
+    flyOutRotationDeg: 16,
+    paperBaseColor: '#F2EDE2',
+    accentColor: '#E5432D',
+    muted: true,
+  },
+  propDocs: [
+    {name: 'frontTag / frontTitle / frontSub', type: 'string', defaultValue: '旧工作流痛点', description: '撕开前顺气流飞散的暖纸封面文案'},
+    {name: 'revealTag / revealTitle / revealSub', type: 'string', defaultValue: '纯代码动效库', description: '撕开时丝滑微弹落定的底层新章节文案'},
+    {name: 'tearSeed', type: 'number', defaultValue: '42', description: '固定随机种子生成确定性锯齿撕口与碎屑轨迹'},
+    {name: 'tearOffsetX', type: 'number', defaultValue: '0', description: '撕口水平偏移比例（-0.15~0.15）'},
+    {name: 'edgeFiberWidth', type: 'number', defaultValue: '12', description: '撕口内缘米白纤维毛边宽度'},
+    {name: 'flyOutRotationDeg', type: 'number', defaultValue: '15', description: '左右纸瓣甩出反向旋转角度'},
+    {name: 'paperBaseColor', type: 'string', defaultValue: '"#F2EDE2"', description: '档案暖纸底色'},
+  ],
+};
