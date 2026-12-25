@@ -28,7 +28,7 @@ meta: cards/fibrous-paper-tear/meta.ts
 
 ## 一句话说明
 
-蓄力微收→旧页标题逐字带残影丝滑崩飞→锯齿震屏双瓣甩飞+3档视差纸屑飞掠→底层暗夜新章节关键词逐字过冲蹦出+呼吸扫光。
+缝隙亮线自中心划开→旧标题顺气流带速度拖尾丝滑飞散→立体纸瓣挂真实运动模糊加速甩离+指数阻尼纸屑→暗夜新章节微弹落定锁死。
 
 ## 适用场景
 
@@ -39,15 +39,15 @@ meta: cards/fibrous-paper-tear/meta.ts
 ## 避坑命门
 
 - 撕口种子 `tearSeed` 必须固定，避免多帧重算导致边缘乱跳
-- 不要在撕口阴影上套 blur 滤镜，已用纯 SVG 渐变带与残影副本实现零开销纸层纵深
-- 双瓣旋转外框必须保持 `inset: -pad` 出血边距，避免旋转时露黑角
+- 纸瓣模糊必须由真实中心差分速度驱动 `<SpeedBlur>`，静止时零模糊
+- 双瓣 3D 旋转外框必须保持 `inset: -pad` 出血边距，避免旋转时露黑角
 
 ## 可调 Props
 
 | 参数 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| `frontTag / frontTitle / frontSub` | `string` | `旧工作流痛点` | 撕开前逐字崩飞的暖纸封面文案 |
-| `revealTag / revealTitle / revealSub` | `string` | `纯代码动效库` | 撕开时逐字过冲蹦出的底层新章节文案 |
+| `frontTag / frontTitle / frontSub` | `string` | `旧工作流痛点` | 撕开前顺气流飞散的暖纸封面文案 |
+| `revealTag / revealTitle / revealSub` | `string` | `纯代码动效库` | 撕开时丝滑微弹落定的底层新章节文案 |
 | `tearSeed` | `number` | `42` | 固定随机种子生成确定性锯齿撕口与碎屑轨迹 |
 | `tearOffsetX` | `number` | `0` | 撕口水平偏移比例（-0.15~0.15） |
 | `edgeFiberWidth` | `number` | `12` | 撕口内缘米白纤维毛边宽度 |
@@ -58,10 +58,10 @@ meta: cards/fibrous-paper-tear/meta.ts
 
 | 音效文件 | 位置 | 音量 | 说明 |
 |---|---|---|---|
-| `tick.wav` | 12% | 0.45 | 纸面微收蓄力与亮裂纹起手 |
-| `whoosh.wav` | 20% | 0.62 | 旧页标题逐字丝滑崩飞出画 |
-| `shutter.wav` | 34% | 0.78 | 锯齿撕裂起爆与短促震屏 |
-| `stamp.wav` | 56% | 0.58 | 新章节主词过冲蹦出落位 |
+| `tick.wav` | 14% | 0.45 | 纸面亮裂纹自中心划开 |
+| `whoosh.wav` | 20% | 0.62 | 旧页标题顺气流丝滑飞散 |
+| `shutter.wav` | 33% | 0.78 | 双瓣立体撕裂加速甩离 |
+| `stamp.wav` | 48% | 0.58 | 新章节主词丝滑弹入落位 |
 
 ## 调用提示词示例
 

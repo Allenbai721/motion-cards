@@ -533,14 +533,14 @@
       "moodFamily": "paper",
       "moodLabel": "暖纸杂志",
       "energy": "high",
-      "summary": "旧暗场文字蓄力崩散→光缝拖影高速拉出迸发微光→对称裂开暖纸视窗，标题逐字过冲蹦出+朱红标尺鞭甩扫出+呼吸漂浮交接。",
+      "summary": "旧标签遮罩干脆收起→精密光缝挂速度模糊对称拉开暖纸视窗→衬线大标题如活字压印沉稳落定锁死→无缝铺满交接。",
       "durationSec": 2.8,
       "durationFrames30": 84,
       "aspects": [
         "9x16",
         "16x9"
       ],
-      "posterAt": 0.6,
+      "posterAt": 0.66,
       "supportsTransparent": false,
       "surfaces": {
         "bg": "#F0EBE1",
@@ -551,11 +551,12 @@
       "useCases": [
         "从暗色科技片段高张力切入暖纸观点章节",
         "多章节深度科普/测评视频的“01 / 02 / 03”高级幕封",
-        "替代廉价硬切与花哨闪白，兼具书页精密感与文字弹性"
+        "替代廉价硬切与花哨闪白，兼具书页精密感与丝滑阻尼节奏"
       ],
       "avoidPitfalls": [
         "标题控制在 2–8 个汉字最显高级，过长会削弱衬线留白张力",
-        "光缝倾角建议保持 0° 或 ±4° 以内，倾角过大会破坏社论秩序感"
+        "光缝倾角建议保持 0° 或 ±4° 以内，倾角过大会破坏社论秩序感",
+        "落定后的标题必须锁死静止，微呼吸只交给纸面缩放与环境层"
       ],
       "sfxCount": 4,
       "sourcePath": "cards/hairline-slit-reveal/Card.tsx",
@@ -565,7 +566,7 @@
           "name": "prevLabel",
           "type": "string",
           "defaultValue": "\"01 / PROBLEM\"",
-          "description": "旧暗场顶角章节索引（亦会拆字崩散）"
+          "description": "旧暗场顶角与居中的章节索引（遮罩干脆退场）"
         },
         {
           "name": "chapterLabel",
@@ -577,7 +578,7 @@
           "name": "title",
           "type": "string",
           "defaultValue": "\"单源驱动架构\"",
-          "description": "中央逐字过冲蹦出的衬线大标题"
+          "description": "中央活字压印沉稳落定的衬线大标题"
         },
         {
           "name": "subtitle",
@@ -620,14 +621,14 @@
       "moodFamily": "paper",
       "moodLabel": "暖纸杂志",
       "energy": "high",
-      "summary": "蓄力微收→旧页标题逐字带残影丝滑崩飞→锯齿震屏双瓣甩飞+3档视差纸屑飞掠→底层暗夜新章节关键词逐字过冲蹦出+呼吸扫光。",
+      "summary": "缝隙亮线自中心划开→旧标题顺气流带速度拖尾丝滑飞散→立体纸瓣挂真实运动模糊加速甩离+指数阻尼纸屑→暗夜新章节微弹落定锁死。",
       "durationSec": 2.8,
       "durationFrames30": 84,
       "aspects": [
         "9x16",
         "16x9"
       ],
-      "posterAt": 0.62,
+      "posterAt": 0.68,
       "supportsTransparent": false,
       "surfaces": {
         "bg": "#F2EDE2",
@@ -642,8 +643,8 @@
       ],
       "avoidPitfalls": [
         "撕口种子 `tearSeed` 必须固定，避免多帧重算导致边缘乱跳",
-        "不要在撕口阴影上套 blur 滤镜，已用纯 SVG 渐变带与残影副本实现零开销纸层纵深",
-        "双瓣旋转外框必须保持 `inset: -pad` 出血边距，避免旋转时露黑角"
+        "纸瓣模糊必须由真实中心差分速度驱动 `<SpeedBlur>`，静止时零模糊",
+        "双瓣 3D 旋转外框必须保持 `inset: -pad` 出血边距，避免旋转时露黑角"
       ],
       "sfxCount": 4,
       "sourcePath": "cards/fibrous-paper-tear/Card.tsx",
@@ -653,13 +654,13 @@
           "name": "frontTag / frontTitle / frontSub",
           "type": "string",
           "defaultValue": "旧工作流痛点",
-          "description": "撕开前逐字崩飞的暖纸封面文案"
+          "description": "撕开前顺气流飞散的暖纸封面文案"
         },
         {
           "name": "revealTag / revealTitle / revealSub",
           "type": "string",
           "defaultValue": "纯代码动效库",
-          "description": "撕开时逐字过冲蹦出的底层新章节文案"
+          "description": "撕开时丝滑微弹落定的底层新章节文案"
         },
         {
           "name": "tearSeed",

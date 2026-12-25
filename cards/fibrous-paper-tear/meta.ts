@@ -27,10 +27,10 @@ export const fibrousPaperTearMeta: CardMeta<typeof fibrousPaperTearSchema> = {
   moodFamily: 'paper',
   energy: 'high',
   summary:
-    '蓄力微收→旧页标题逐字带残影丝滑崩飞→锯齿震屏双瓣甩飞+3档视差纸屑飞掠→底层暗夜新章节关键词逐字过冲蹦出+呼吸扫光。',
+    '缝隙亮线自中心划开→旧标题顺气流带速度拖尾丝滑飞散→立体纸瓣挂真实运动模糊加速甩离+指数阻尼纸屑→暗夜新章节微弹落定锁死。',
   durationSec: 2.8,
   aspects: ['9x16', '16x9'],
-  posterAt: 0.62,
+  posterAt: 0.68,
   supportsTransparent: false,
   surfaces: {
     bg: '#F2EDE2',
@@ -45,14 +45,14 @@ export const fibrousPaperTearMeta: CardMeta<typeof fibrousPaperTearSchema> = {
   ],
   avoidPitfalls: [
     '撕口种子 `tearSeed` 必须固定，避免多帧重算导致边缘乱跳',
-    '不要在撕口阴影上套 blur 滤镜，已用纯 SVG 渐变带与残影副本实现零开销纸层纵深',
-    '双瓣旋转外框必须保持 `inset: -pad` 出血边距，避免旋转时露黑角',
+    '纸瓣模糊必须由真实中心差分速度驱动 `<SpeedBlur>`，静止时零模糊',
+    '双瓣 3D 旋转外框必须保持 `inset: -pad` 出血边距，避免旋转时露黑角',
   ],
   sfxCues: [
-    {file: 'tick.wav', at: 0.12, volume: 0.45, note: '纸面微收蓄力与亮裂纹起手'},
-    {file: 'whoosh.wav', at: 0.20, volume: 0.62, note: '旧页标题逐字丝滑崩飞出画'},
-    {file: 'shutter.wav', at: 0.34, volume: 0.78, note: '锯齿撕裂起爆与短促震屏'},
-    {file: 'stamp.wav', at: 0.56, volume: 0.58, note: '新章节主词过冲蹦出落位'},
+    {file: 'tick.wav', at: 0.14, volume: 0.45, note: '纸面亮裂纹自中心划开'},
+    {file: 'whoosh.wav', at: 0.20, volume: 0.62, note: '旧页标题顺气流丝滑飞散'},
+    {file: 'shutter.wav', at: 0.33, volume: 0.78, note: '双瓣立体撕裂加速甩离'},
+    {file: 'stamp.wav', at: 0.48, volume: 0.58, note: '新章节主词丝滑弹入落位'},
   ],
   schema: fibrousPaperTearSchema,
   defaultProps: {
@@ -86,8 +86,8 @@ export const fibrousPaperTearMeta: CardMeta<typeof fibrousPaperTearSchema> = {
     muted: true,
   },
   propDocs: [
-    {name: 'frontTag / frontTitle / frontSub', type: 'string', defaultValue: '旧工作流痛点', description: '撕开前逐字崩飞的暖纸封面文案'},
-    {name: 'revealTag / revealTitle / revealSub', type: 'string', defaultValue: '纯代码动效库', description: '撕开时逐字过冲蹦出的底层新章节文案'},
+    {name: 'frontTag / frontTitle / frontSub', type: 'string', defaultValue: '旧工作流痛点', description: '撕开前顺气流飞散的暖纸封面文案'},
+    {name: 'revealTag / revealTitle / revealSub', type: 'string', defaultValue: '纯代码动效库', description: '撕开时丝滑微弹落定的底层新章节文案'},
     {name: 'tearSeed', type: 'number', defaultValue: '42', description: '固定随机种子生成确定性锯齿撕口与碎屑轨迹'},
     {name: 'tearOffsetX', type: 'number', defaultValue: '0', description: '撕口水平偏移比例（-0.15~0.15）'},
     {name: 'edgeFiberWidth', type: 'number', defaultValue: '12', description: '撕口内缘米白纤维毛边宽度'},

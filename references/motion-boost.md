@@ -93,3 +93,24 @@ Gemini 原文中以下 5 处表述与 `motion-cards` 工程架构不完全一致
 3. **辅助函数名**：原文举例 `segment(t, start, end)`。**修正**：直接复用 `assets/lib/motion.ts` 现有导出：`subProgress`、`seg`、`EASE`、`bezier`、`mulberry32`、`dampedSettle`、`impactShake`。
 4. **音效锚点声明**：原文建议在注释中写 `cuePoints`。**修正**：统一写入 `cards/<slug>/meta.ts` 的 `sfxCues: { file, at, volume, note }[]`，并在组件内挂载 `<AudioCueTrack cues={meta.sfxCues} muted={muted} />`。
 5. **双画幅安全区与 SVG 隔离**：原文只提按短边缩放。**修正**：同时使用 `useStage()` 的 `contentRect`（9:16 自动避开顶 180px / 底 340px / 右 160px / 左 64px），所有 SVG `<clipPath>` / `<filter>` / `<linearGradient>` ID 必须使用 `useId()` 隔离。
+
+
+---
+
+## 丝滑物理黄金法则（2026-12-25 实战修订｜融合 `motion-ui-toolkit` × `video-shotcraft` × 旗舰卡）
+
+> **优先级说明**：当本节与上方 Gemini 原文参数冲突时，**一律以本节为准**。此前盲目套用 `backOut(2.35)` + 落定后 `Math.sin` 漂浮 + 2 帧 `jitter` + 滞后半透明残影副本，已被证实会让大面积转场卡片发僵、发塑料。
+
+1. **临界阻尼优先，退场比入场更快**：
+   - 源自 `SmoothUI` (`springs.ts` / `animation.ts`) 与 `interior` 实测参数：主体入场统一优先 `bezier(0.23, 1, 0.32, 1)`（等价 `bounce: 0` 临界阻尼）；退场使用更利落的加速曲线（如 `bezier(0.4, 0, 1, 1)` 或 `video-shotcraft BarnDoorSplit` 的 `bezier(0.42, 0, 0.8, 0.25)`），耗时为入场的 `0.67–0.75×`。
+   - **禁用** `backOut(>1.8)` 橡皮筋大过冲。若需要极克制的“蹦出感”，只允许单瓣阻尼微弹（峰值 ≤ `+5%`，落定后严格归零）。
+2. **连续纯函数轨迹 + 真实 `<SpeedBlur>`，禁绝假抖动与死残影**：
+   - 所有主运动必须写成连续浮点帧函数 `posAt(ff)`，用中心差分 `velocity(posAt, f)` 实时驱动 `<SpeedBlur vx vy>`（静止时零开销零模糊）。
+   - **彻底禁用** `Math.floor(f30 / 2)` 人为 2 帧 `jitter` 和滞后 2–3 帧的半透明实体副本。文字飞散如需拖尾，仅用基于瞬时速度 `(vx, vy)` 计算的轻量 `textShadow` 拖尾（参考 `FlyingWords.tsx`）。
+3. **禁止对 `spring()` 传入 `Math.round` 阶梯帧号**：
+   - 统一使用连续浮点 `f = (at30fps(rawFrame, fps) / Math.max(1, at30fps(durationInFrames, fps))) * CANONICAL_FRAMES`，确保任意帧率与时长下零阶梯卡顿。
+4. **3D 透视光影 + 闭合空气阻力粒子**：
+   - 大面积纸瓣/门板翻折或甩离必须配 `perspective` + `rotateY/Z` + 随倾角变化的明暗遮罩 `shade` + 缝隙光染/过曝光束（参考 `FractureGlitchPosterCard` 与 `BarnDoorSplit`）。
+   - 碎屑/火花粒子必须使用闭合指数空气阻力公式 `drag = (1 - Math.exp(-k * dt)) / k`（爆发快、减速丝滑、绝不匀速飘移）。
+5. **落定即锁死，呼吸交给舞台层**：
+   - 文字一旦完成入场就必须 **100% 静止锁死**，严禁继续挂 `Math.sin` 上下晃动；静态停留段的生命力统一交给 `BreathStage` 的极缓推镜与环境微尘。
